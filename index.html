@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Tu prompt de ventas | PRO SKILL by Alex</title>
+<meta name="description" content="Responde 8 preguntas cortas y recibe un prompt de ventas con tus datos, listo para copiar en ChatGPT, Claude o Gemini.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050802">
+<meta property="og:title" content="Tu prompt de ventas, listo para copiar">
+<meta property="og:description" content="Responde 8 preguntas cortas y llévate un prompt con los datos de tu negocio.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23050802'/%3E%3Cpath d='M6 5l13 7-5.700 1.700L11 19z' fill='%23a3e635'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050802;--ink:#fff;--soft:#b9c1b0;--line:#2a3122;--panel:#10150b;--field:#192012;--edge:#6d7862;--lime:#a3e635;--vio:#a855f7}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+.wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:max(5vw,18px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px}
+header b{font-weight:800}
+#count{color:var(--vio);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #a3e63599}
+.track{height:3px;background:var(--line)}
+.track i{display:block;height:100%;width:0;border-radius:0 3px 3px 0;background:var(--vio);box-shadow:0 0 8px #a3e63580;transition:width .4s ease-out}
+main{flex:1;display:grid;align-items:center;padding-block:36px 48px}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.03;font-weight:800;letter-spacing:-.035em;text-wrap:balance;max-width:14ch}
+h1 em{font-style:normal;color:var(--vio)}
+h2{font-size:clamp(29px,5vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2:focus{outline:none}
+h3{font-size:19px;font-weight:600}
+.soft{color:var(--soft)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button,.btn{font:600 17px/1.25 Inter,system-ui,sans-serif;min-height:52px;padding:13px 22px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:var(--field)}
+.go,.clone{background:#fff;border:2px solid var(--lime);color:#0a1002;font-weight:800;box-shadow:0 0 14px #a3e63559}
+.go:hover,.clone:hover{background:#f0fbdc}
+.link{border:0;padding-inline:6px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.intro p{font-size:19px;max-width:46ch;margin:22px 0 30px;color:var(--soft)}
+.intro ul{list-style:none;padding:0;border-top:1px solid var(--line);margin-top:44px}
+.intro li{border-bottom:1px solid var(--line);padding:16px 0;font-size:18px;font-weight:500}
+.start{display:grid;gap:12px;max-width:360px;text-align:center}
+.clone{margin-top:16px;width:100%;max-width:360px;color:#9333ea}
+.ask{display:grid;gap:44px}
+form{display:grid;gap:18px;align-content:center}
+form .soft{max-width:52ch}
+input,textarea{font:19px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:10px;padding:16px;width:100%;min-height:60px}
+textarea{resize:vertical;min-height:112px}
+::placeholder{color:#98a28c;opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:9px 16px;font-size:16px;font-weight:500}
+[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)}
+.chips button{background:linear-gradient(180deg,var(--lime) 35%,#456615) border-box;border:2px solid var(--vio);color:#3b0a6e;font-weight:600}
+.chips button:hover{background:linear-gradient(180deg,#b8f155 45%,#5d8a1d) border-box}
+.chips button[aria-pressed=true]{background:#7e22ce!important;border-color:var(--lime);color:#fff}
+.opts{display:grid;gap:12px}
+.opts button{display:grid;justify-content:stretch;justify-items:start;text-align:left;gap:4px;padding:20px;background:var(--panel)}
+.opts button:hover{border-color:var(--ink)}
+.opts strong{font-size:20px;line-height:1.25;font-weight:800}
+.opts span{font-weight:400;font-size:16px;color:var(--soft)}
+.opts [aria-pressed=true] span{color:#3a4232}
+.err{color:#ffb4a8;font-size:16px;min-height:1.5em}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+aside{display:none}
+aside h3{margin-bottom:14px;font-size:17px}
+dl{display:grid;gap:12px}
+dt{color:var(--soft);font-size:15px}
+dd{overflow-wrap:anywhere}
+dd.no{color:#98a28c}
+.res{display:grid;gap:26px}
+.top{display:flex;align-items:flex-start;gap:6px}
+.top svg{width:42px;flex:none;margin-top:26px}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:clip}
+.bar{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 Inter,system-ui,sans-serif}
+mark{background:#3b1d5c;color:#fff;border-radius:4px;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.edit div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.edit dt,.edit dd{grid-column:1}
+.edit button{grid-column:2;grid-row:1/3;min-height:44px;font-size:16px}
+.more{background:#1c0d2c;margin-top:8px}
+.more .wrap{padding-block:44px;display:grid;gap:18px;justify-items:start}
+.more p{max-width:58ch;color:#e3d8ee}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{padding-block:18px 24px}
+@media(max-width:599px){.start,.clone{max-width:none}.go,.bar .go{width:100%}.nav .go{order:-1}}
+@media(min-width:860px){
+.ask{grid-template-columns:1.5fr 1fr;gap:72px;align-items:center}
+aside{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:44px;align-items:start}
+}
+@media(max-width:859px){.cols{display:grid;gap:36px}}
+@media(prefers-reduced-motion:no-preference){.in{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateX(-14px)}}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style></head><body>
+<header><div class="wrap"><b>PRO SKILL by Alex</b><span id="count"></span></div><div class="track"><i id="pg"></i></div></header>
+<main><div class="wrap" id="app"><noscript>Activa JavaScript en tu navegador para crear tu prompt.</noscript></div></main>
+<section class="more" id="more" hidden><div class="wrap">
+<h2>Este prompt resuelve una venta. ¿Y el resto de tu semana?</h2>
+<p>PRO SKILL instala 10 especialidades en tu IA, con 400+ prompts organizados y un manual para cada una. Así no le explicas todo de nuevo en cada chat. Pago único de 27 USD.</p>
+<a class="btn" href="https://3dshop-eight.vercel.app/" target="_blank" rel="noopener">Ver las 10 especialidades</a>
+</div></section>
+<footer><div class="wrap">Tus respuestas se guardan solo en este navegador. No escribas datos privados de tus clientes. Revisa lo que entrega la IA antes de enviarlo.</div></footer>
+
+<script>
+{
+// Los corchetes de cada prompt se reemplazan con las respuestas.
+// Para cambiar un prompt, edita el texto y conserva los corchetes.
+const PROMPTS={
+casi:`Actúa como especialista en mensajes de venta. Escribe 3 mensajes para una persona que estuvo a punto de comprarme y se detuvo.
+
+MIS DATOS
+- Quién soy: [QUIÉN ERES]
+- Qué vendo: [QUÉ VENDES]
+- A quién le vendo: [A QUIÉN LE VENDES]
+- Qué estuvo a punto de comprar: [QUÉ DEJÓ PENDIENTE]
+- Qué la frenó: [QUÉ LA FRENÓ]
+- Qué puedo ofrecerle de verdad: [QUÉ PUEDES OFRECER]
+- Por dónde le escribo: [CANAL]
+
+LOS 3 MENSAJES
+1. Ayuda, el mismo día. Pregunta si algo falló o si quedó una duda. No intenta vender.
+2. Respuesta a la duda, al día siguiente. Resuelve lo que la frenó con lo que puedo ofrecer y un ejemplo concreto de uso.
+3. Cierre, a los 3 días. Pide un sí o un no fácil de contestar, avisa que es el último mensaje y deja la puerta abierta.
+
+REGLAS
+- Máximo 45 palabras por mensaje. Si el canal es correo, máximo 90 y un asunto de hasta 6 palabras.
+- Una sola pregunta por mensaje y un inicio distinto en cada uno.
+- Que suene a una persona escribiendo, con las palabras de mi cliente. Sin «solo quería saber» ni «no te lo pierdas».
+- No inventes descuentos, unidades limitadas, testimonios ni plazos.
+
+ENTREGA
+Primero dime en una línea la razón más probable por la que no compró. Después dame los 3 mensajes listos para copiar, con el momento de envío. Termina con una respuesta breve por si me contesta «lo voy a pensar».
+
+Si un dato no alcanza, hazme máximo 2 preguntas antes de escribir.`,
+nuevo:`Actúa como especialista en propuestas comerciales. Prepara 3 propuestas para un mismo cliente nuevo, para que elija entre opciones y no entre un sí y un no.
+
+MIS DATOS
+- Quién soy: [QUIÉN ERES]
+- Qué vendo: [QUÉ VENDES]
+- A quién le vendo: [A QUIÉN LE VENDES]
+- Qué me pidió este cliente: [QUÉ TE PIDIÓ]
+- Qué resultado busca: [QUÉ RESULTADO BUSCA]
+- Qué puedo incluir: [QUÉ INCLUYES]
+- Mi precio y plazo de referencia: [PRECIO Y PLAZO]
+
+LAS 3 PROPUESTAS
+1. Esencial. Resuelve lo más urgente con el menor alcance.
+2. Recomendada. Cubre todo lo que pidió. Usa mi precio y plazo de referencia.
+3. Completa. Suma lo que lo ayuda a llegar antes o mejor a su resultado.
+
+REGLAS
+- Cada propuesta lleva: nombre, para qué caso conviene, qué incluye, qué no incluye, plazo, precio y primer paso.
+- Los entregables se tienen que poder contar. Nada de «asesoría integral» ni «soluciones a medida».
+- Usa solo lo que dije que puedo incluir. En la esencial y en la completa escribe «PRECIO A DEFINIR» y dime qué cambia en mi trabajo para que yo ponga el número.
+- No prometas ventas ni resultados garantizados. No elogies mi trabajo.
+
+ENTREGA
+Empieza con 2 oraciones que resuman la situación del cliente con sus palabras. Sigue con las 3 propuestas, cada una de máximo 120 palabras. Después escribe un mensaje de 50 palabras para enviarlas, con una sola pregunta al final. Cierra con una nota solo para mí: los puntos poco claros que debo confirmar antes de enviarlas.
+
+Si un dato no alcanza, hazme máximo 2 preguntas antes de escribir.`,
+caro:`Actúa como especialista en objeciones de venta. Un cliente me dijo que está muy caro. Escribe 3 respuestas que mantengan la conversación abierta sin rebajar mi precio.
+
+MIS DATOS
+- Quién soy: [QUIÉN ERES]
+- Qué vendo: [QUÉ VENDES]
+- A quién le vendo: [A QUIÉN LE VENDES]
+- Lo que me escribió: [QUÉ TE DIJO]
+- Mi precio y qué incluye: [PRECIO Y QUÉ INCLUYE]
+- Opción más pequeña que puedo ofrecer: [OPCIÓN MÁS PEQUEÑA]
+- Por dónde le respondo: [CANAL]
+
+LAS 3 RESPUESTAS
+1. Pregunta. Averigua si lo compara con otra opción, si no le alcanza o si no le quedó claro qué incluye.
+2. Valor. Explica qué recibe por ese precio, con hechos de mis datos y conectado con lo que le importa a mi cliente.
+3. Alternativa. Ofrece la opción más pequeña y aclara qué queda afuera.
+
+REGLAS
+- Máximo 50 palabras por respuesta. Si el canal es correo, máximo 90.
+- Reconoce lo que dijo sin pedir disculpas por el precio ni ponerte a la defensiva.
+- Termina cada respuesta con una sola pregunta.
+- No inventes descuentos, urgencia, testimonios ni comparaciones con la competencia.
+
+ENTREGA
+Primero dime en una línea qué puede haber detrás de su mensaje. Después dame las 3 respuestas listas para copiar y di cuándo conviene usar cada una. Marca cuál enviarías primero y por qué. Termina con una salida amable por si decide no comprar.
+
+Si un dato no alcanza, hazme máximo 2 preguntas antes de escribir.`
+};
+
+const NEED={
+casi:['Recuperar a quien casi compra','3 mensajes para enviar en 3 días','3 mensajes para quien casi compra'],
+nuevo:['Conseguir un cliente nuevo','3 propuestas para que elija una','3 propuestas para un cliente nuevo'],
+caro:['Responder a «está muy caro»','3 respuestas sin rebajar tu precio','3 respuestas a «está muy caro»']};
+
+// k: corchete · q: pregunta · h: ayuda · e: ejemplo · c: opciones · skip: [botón, texto para el prompt]
+const canal={k:'CANAL',s:'Canal',q:'¿Por dónde le vas a escribir?',h:'Cambia el largo y el tono de los mensajes.',e:'Otro canal',c:['WhatsApp','Instagram','Correo']};
+const BASE=[
+{k:'QUIÉN ERES',s:'Quién eres',q:'¿A qué te dedicas?',h:'Elige una opción o escríbelo con tus palabras.',e:'Ej.: diseñadora de marcas independiente',c:['Vendo productos online','Soy freelancer','Tengo una agencia pequeña','Tengo una marca personal']},
+{k:'QUÉ VENDES',s:'Qué vendes',q:'¿Qué vendes?',h:'Nombra tu producto o servicio principal.',e:'Ej.: velas de soja hechas a mano'},
+{k:'A QUIÉN LE VENDES',s:'A quién',q:'¿A quién se lo vendes?',h:'Piensa en la persona que más te compra.',e:'Ej.: personas que buscan un regalo'},
+{k:'need',s:'Qué necesitas',q:'¿Qué necesitas resolver hoy?'}];
+const MORE={
+casi:[
+{k:'QUÉ DEJÓ PENDIENTE',s:'Dejó pendiente',q:'¿Qué estuvo a punto de comprar?',h:'Agrega el precio si lo tienes a mano.',e:'Ej.: pack de 3 velas, 35 USD'},
+{k:'QUÉ LA FRENÓ',s:'Qué la frenó',q:'¿Qué crees que la frenó?',h:'Lo último que preguntó suele ser la pista.',e:'Ej.: el costo del envío',skip:['No lo sé','No lo sé. Dime las 2 razones más probables y escribe para la primera']},
+{k:'QUÉ PUEDES OFRECER',s:'Puedes ofrecer',q:'¿Qué puedes ofrecerle de verdad?',h:'Una garantía, una forma de pago, una fecha de entrega. Solo lo que vas a cumplir.',e:'Ej.: cambio gratis por 10 días'},
+canal],
+nuevo:[
+{k:'QUÉ TE PIDIÓ',s:'Qué pidió',q:'¿Qué te pidió ese cliente?',h:'Cuenta también qué negocio tiene.',e:'Ej.: abre una cafetería y necesita logo y menú',big:1},
+{k:'QUÉ RESULTADO BUSCA',s:'Qué busca',q:'¿Qué quiere lograr con eso?',h:'El motivo real detrás del pedido.',e:'Ej.: abrir en marzo con todo listo'},
+{k:'QUÉ INCLUYES',s:'Qué incluyes',q:'¿Qué puedes incluir?',h:'Escribe todo lo que podrías entregarle, separado por comas.',e:'Ej.: logo, menú, cartel, 2 rondas de cambios',big:1},
+{k:'PRECIO Y PLAZO',s:'Precio y plazo',q:'¿Cuál es tu precio y tu plazo?',h:'Los de tu opción principal.',e:'Ej.: 450 USD, 3 semanas'}],
+caro:[
+{k:'QUÉ TE DIJO',s:'Qué te dijo',q:'¿Qué te escribió exactamente?',h:'Copia su mensaje, sin nombres ni teléfonos.',e:'Ej.: me encanta, pero está muy caro',big:1},
+{k:'PRECIO Y QUÉ INCLUYE',s:'Precio',q:'¿Cuánto cuesta y qué incluye?',h:'Con lo principal alcanza.',e:'Ej.: 450 USD, logo, menú y cartel'},
+{k:'OPCIÓN MÁS PEQUEÑA',s:'Opción pequeña',q:'¿Tienes una opción más pequeña?',h:'Algo con menos alcance y menor precio.',e:'Ej.: solo el logo, 220 USD',skip:['No tengo','No tengo. En la tercera respuesta sugiere cómo reducir lo que incluye, y deja el precio para que lo defina yo']},
+canal]};
+
+const TOTAL=8,END=9,KEY='ps-ventas';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let A={},step=0,editing=false;
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+if(!NEED[A.need])delete A.need;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch{}};
+const qs=()=>[...BASE,...(MORE[A.need]||[])];
+const skipped=(q,v)=>q.skip&&v===q.skip[1];
+const show=q=>q.k==='need'?NEED[A.need]?.[0]:skipped(q,A[q.k])?q.skip[0]:A[q.k];
+const parts=()=>PROMPTS[A.need].split(/(\[[^\]]+\])/).map(p=>{const k=p.slice(1,-1);return p[0]==='['&&A[k]?{v:A[k],mine:1}:{v:p}});
+const finalText=()=>parts().map(p=>p.v).join('');
+const firstGap=()=>{const i=qs().findIndex(q=>!A[q.k]);return i<0?(A.need?END:BASE.length):i+1};
+
+function go(n,push=true){
+ if(n>firstGap())n=firstGap();
+ step=n;
+ if(push)try{history.pushState({n},'')}catch{}
+ draw();
+}
+addEventListener('popstate',e=>{editing=false;go(e.state?.n||0,false)});
+
+function draw(){
+ $('#count').textContent=step>0&&step<END?`Pregunta ${step} de ${TOTAL}`:'';
+ $('#pg').style.width=step/END*100+'%';
+ $('#more').hidden=step!==END;
+ app.classList.remove('in');void app.offsetWidth;app.classList.add('in');
+ step===0?intro():step===END?result():ask(qs()[step-1]);
+ scrollTo(0,0);
+ if(step)(app.querySelector('input,textarea')||app.querySelector('h2')).focus({preventScroll:true});
+}
+
+function intro(){
+ const some=!!A['QUIÉN ERES'];
+ app.innerHTML=`<div class="intro"><h1>Tu próxima venta, <em>lista para escribir</em></h1>
+<p>Responde 8 preguntas cortas. Te llevas un prompt con los datos de tu negocio para pegar en ChatGPT, Claude o Gemini.</p>
+<div class="start"><button class="go" id="go">${some?'Seguir donde quedé':'Crear mi prompt'}</button>${some?'<button class="link" id="re">Empezar de nuevo</button>':'<span class="soft">Gratis y sin registro</span>'}</div>
+<a class="btn clone" href="https://recursos3d.vercel.app/" target="_blank" rel="noopener">Clonar estilos de video</a>
+<ul>${Object.values(NEED).map(n=>`<li>${n[2]}</li>`).join('')}</ul></div>`;
+ $('#go').onclick=()=>go(firstGap());
+ if(some)$('#re').onclick=reset;
+}
+function reset(){A={};editing=false;save();go(1)}
+
+function ask(q){
+ const cur=A[q.k]||'',isNeed=q.k==='need',val=skipped(q,cur)?'':cur;
+ app.innerHTML=`<div class="ask"><form novalidate><h2 tabindex="-1" id="qt">${q.q}</h2>
+${q.h?`<p class="soft" id="qh">${q.h}</p>`:''}
+${isNeed?`<div class="opts">${Object.entries(NEED).map(([k,n])=>`<button type="button" data-n="${k}" aria-pressed="${cur===k}"><strong>${n[0]}</strong><span>${n[1]}</span></button>`).join('')}</div>`
+:`${q.c?`<div class="chips">${q.c.map(c=>`<button type="button" data-c="${c}" aria-pressed="${cur===c}">${c}</button>`).join('')}</div>`:''}
+${q.big?`<textarea id="a" maxlength="400" aria-labelledby="qt" aria-describedby="qh er" placeholder="${q.e}">${esc(val)}</textarea>`:`<input id="a" maxlength="200" autocomplete="off" enterkeyhint="next" aria-labelledby="qt" aria-describedby="qh er" placeholder="${q.e}" value="${esc(val)}">`}
+<p class="err" id="er" role="alert"></p>`}
+<div class="nav">${isNeed?'':`<button class="go">${editing?'Guardar cambio':step===TOTAL?'Ver mi prompt':'Siguiente'}</button>`}${q.skip?`<button type="button" id="sk">${q.skip[0]}</button>`:''}<button type="button" class="link" id="bk">Atrás</button></div></form>
+<aside aria-hidden="true"><h3>Tu prompt se va llenando</h3><dl>${qs().map(x=>`<div><dt>${x.s}</dt><dd class="${show(x)?'':'no'}">${show(x)?esc(show(x)):'[por completar]'}</dd></div>`).join('')}</dl></aside></div>`;
+ const next=v=>{A[q.k]=v;save();const e=editing;editing=false;go(e&&firstGap()===END?END:step+1)};
+ const f=$('form'),a=$('#a');
+ f.onsubmit=e=>{e.preventDefault();if(!a)return;const v=a.value.replace(/\s+/g,' ').trim();
+  if(!v){$('#er').textContent='Escribe unas palabras para seguir.';a.focus();return}next(v)};
+ if(q.big)a.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();f.requestSubmit()}};
+ f.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>next(b.dataset.c));
+ f.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>next(b.dataset.n));
+ if(q.skip)$('#sk').onclick=()=>next(q.skip[1]);
+ $('#bk').onclick=()=>{const e=editing;editing=false;go(e?END:step-1)};
+}
+
+function result(){
+ app.innerHTML=`<div class="res"><div><div class="top"><h2 tabindex="-1">Tu prompt está listo</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 9-7.400 2.100L9 20z" fill="#fff"/></svg></div>
+<p class="soft" style="margin-top:12px">Te va a entregar ${NEED[A.need][2]}. Cópialo y pégalo en un chat nuevo de tu IA.</p></div>
+<div class="cols"><div class="res"><div class="box"><div class="bar"><span id="st" role="status" class="soft">Con tus datos incluidos</span><button class="go" id="cp">Copiar prompt</button></div>
+<pre id="tx">${parts().map(p=>p.mine?`<mark>${esc(p.v)}</mark>`:esc(p.v)).join('')}</pre></div>
+<div><h3>Ábrelo en tu IA</h3><div class="chips" style="margin-top:12px"><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div></div></div>
+<div class="res"><div class="edit"><h3 style="margin-bottom:12px">Tus respuestas</h3><dl>${qs().map((q,i)=>q.k==='need'?'':`<div><dt>${q.s}</dt><dd>${esc(show(q))}</dd><button class="link" data-e="${i+1}" aria-label="Cambiar: ${q.s}">Cambiar</button></div>`).join('')}</dl></div>
+<div><h3>Usa tus datos para otra venta</h3><div class="opts" style="margin-top:12px">${Object.entries(NEED).filter(([k])=>k!==A.need).map(([k,n])=>`<button data-o="${k}"><strong>${n[0]}</strong><span>${n[1]}</span></button>`).join('')}</div>
+<button class="link" id="re" style="margin-top:10px">Empezar de nuevo</button></div></div></div></div>`;
+ $('#cp').onclick=async()=>{let ok=false;const t=finalText();
+  try{await navigator.clipboard.writeText(t);ok=true}catch{
+   const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}
+  if(ok){$('#cp').textContent='Copiado';$('#st').textContent='Pégalo en un chat nuevo';setTimeout(()=>{if($('#cp'))$('#cp').textContent='Copiar prompt'},2500)}
+  else{getSelection().selectAllChildren($('#tx'));$('#st').textContent='Quedó seleccionado: cópialo a mano'}};
+ app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{editing=true;go(+b.dataset.e)});
+ app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{A.need=b.dataset.o;save();go(firstGap()===END?END:BASE.length+1)});
+ $('#re').onclick=reset;
+}
+try{history.replaceState({n:0},'')}catch{}
+draw();
+}
+</script></body></html>
